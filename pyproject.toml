@@ -15,7 +15,7 @@ dependencies = [
     "pyyaml",
     "pillow>=10.0",
     # macOS-only: Apple silicon speech, MLX inference and the Accessibility/Vision bindings.
-    "mlx-audio>=0.6; sys_platform == 'darwin' and platform_machine == 'arm64'",
+    "mlx-audio>=0.6.13; sys_platform == 'darwin' and platform_machine == 'arm64'",
     "parakeet-mlx>=0.8; sys_platform == 'darwin' and platform_machine == 'arm64'",
     "mlx-whisper>=0.4; sys_platform == 'darwin' and platform_machine == 'arm64'",
     "mlx-lm>=0.32.2; sys_platform == 'darwin' and platform_machine == 'arm64'",
@@ -36,7 +36,7 @@ dev = ["pytest>=8.0"]
 # behind the per-language second hearing (transcription/moonshine.py) and the vision model that
 # points at an unnamed icon (runtime/vision.py), which say so and stand down without them.
 # torchvision loads with that pointer's processor, which builds a video processor even for a picture.
-full = ["torch>=2.3", "transformers>=5", "torchvision>=0.20"]
+full = ["torch>=2.16.0", "transformers>=5", "torchvision>=0.20"]
 train = [{include-group = "full"}, "peft>=0.22.0"]
 bench = ["jiwer"]
 release = ["dmgbuild"]
